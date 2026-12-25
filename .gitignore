@@ -1,0 +1,43 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/api/vendor/
+node_modules/
+
+# Laravel
+/api/public/build
+/api/public/hot
+/api/public/storage
+/api/storage/*.key
+/api/storage/pail
+/api/database/*.sqlite
+/api/database/*.sqlite-journal
+.phpunit.result.cache
+.phpunit.cache
+
+# Nuxt 3 (Phase 2+)
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.directory
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kestrel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-kestrel}
+      POSTGRES_USER: ${DB_USERNAME:-kestrel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-kestrel}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - kestrel_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-kestrel} -d ${DB_DATABASE:-kestrel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: kestrel-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - kestrel_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kestrel_postgres_data:
+  kestrel_redis_data:
