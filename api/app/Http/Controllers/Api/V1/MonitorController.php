@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreMonitorRequest;
 use App\Http\Requests\UpdateMonitorRequest;
 use App\Http\Resources\MonitorResource;
+use App\Jobs\CheckMonitorJob;
 use App\Models\Monitor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -63,5 +64,15 @@ class MonitorController extends Controller
         $monitor->delete();
 
         return response()->noContent();
+    }
+
+    public function check(Monitor $monitor): JsonResponse
+    {
+        CheckMonitorJob::dispatch($monitor);
+
+        return response()->json([
+            'message' => 'Monitor check queued.',
+            'monitor_id' => $monitor->id,
+        ], Response::HTTP_ACCEPTED);
     }
 }
