@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AlertLogController;
 use App\Http\Controllers\Api\V1\MonitorController;
 use App\Http\Controllers\Api\V1\SnapshotController;
 use Illuminate\Http\Request;
@@ -23,4 +24,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/monitors/{monitor}/snapshots/{snapshot}', [SnapshotController::class, 'show'])
         ->whereUuid(['monitor', 'snapshot'])
         ->scopeBindings();
+
+    Route::get('/monitors/{monitor}/alerts', [AlertLogController::class, 'index'])
+        ->whereUuid('monitor');
 });
