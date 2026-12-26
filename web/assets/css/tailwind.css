@@ -8,6 +8,6 @@
   }
 
   body {
-    @apply bg-zinc-50 text-zinc-900 transition-colors duration-150 dark:bg-zinc-950 dark:text-zinc-100;
+    @apply bg-zinc-50 text-zinc-900 transition-colors duration-150 dark:bg-[#0e1015] dark:text-zinc-100;
   }
 }

@@ -217,7 +217,7 @@ async function handleRefresh() {
     </div>
 
     <template v-else>
-      <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/50">
+      <section class="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-[#151821] dark:shadow-black/20">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div class="min-w-0 space-y-2">
             <div class="flex flex-wrap items-center gap-2.5">
@@ -242,7 +242,7 @@ async function handleRefresh() {
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              class="rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+              class="rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
               :disabled="actionBusy"
               @click="handleCheckNow"
             >
@@ -381,7 +381,7 @@ async function handleRefresh() {
 
         <div v-else class="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div class="lg:col-span-4">
-            <div class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50">
+            <div class="overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-[#151821] dark:shadow-black/20">
               <div class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
                 <button
                   v-for="snap in snapshots"
@@ -490,7 +490,7 @@ async function handleRefresh() {
 
         <div
           v-else
-          class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50"
+          class="overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-[#151821] dark:shadow-black/20"
         >
           <div class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
             <div

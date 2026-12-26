@@ -50,7 +50,7 @@ function markerChar(type: DiffLine['type']): string {
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60">
+  <div class="overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-[#151821] dark:shadow-black/20">
     <div v-if="loading" class="p-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
       Carregando snapshot...
     </div>
