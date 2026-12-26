@@ -29,13 +29,8 @@
               <circle cx="11.75" cy="11.25" r="2.25" fill="currentColor" />
             </svg>
           </span>
-          <span class="flex flex-col">
-            <span class="text-base font-semibold leading-none tracking-tight text-zinc-900 dark:text-zinc-50">
-              Kestrel
-            </span>
-            <span class="mt-0.5 text-[11px] font-medium leading-none text-zinc-500 dark:text-zinc-400">
-              Monitor de páginas
-            </span>
+          <span class="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Kestrel
           </span>
         </NuxtLink>
 

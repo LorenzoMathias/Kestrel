@@ -31,14 +31,12 @@ const form = reactive({
 const submitting = ref(false)
 const generalError = ref<string | null>(null)
 const fieldErrors = ref<Record<string, string[]>>({})
-const activeTooltip = ref<'selector' | 'webhook' | null>(null)
 
 const isEditing = computed(() => props.monitor !== null)
 
 function resetForm() {
   generalError.value = null
   fieldErrors.value = {}
-  activeTooltip.value = null
 
   if (props.monitor) {
     form.name = props.monitor.name
@@ -81,10 +79,6 @@ onBeforeUnmount(() => {
 
 function firstError(field: string): string | null {
   return fieldErrors.value[field]?.[0] ?? null
-}
-
-function toggleTooltip(name: 'selector' | 'webhook') {
-  activeTooltip.value = activeTooltip.value === name ? null : name
 }
 
 async function handleSubmit() {
@@ -205,17 +199,14 @@ async function handleSubmit() {
                   Seletor CSS <span class="font-normal text-zinc-400 dark:text-zinc-500">(opcional)</span>
                 </label>
                 <div class="group relative inline-flex">
-                  <button
-                    type="button"
-                    class="inline-flex h-4 w-4 items-center justify-center rounded-full border border-zinc-300 text-[10px] font-semibold text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-200"
-                    aria-label="O que é Seletor CSS?"
-                    @click="toggleTooltip('selector')"
+                  <span
+                    class="inline-flex h-4 w-4 cursor-help select-none items-center justify-center rounded-full border border-zinc-300 text-[10px] font-semibold text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-200"
+                    aria-hidden="true"
                   >
                     ?
-                  </button>
+                  </span>
                   <div
-                    class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-64 -translate-x-1/2 rounded-lg border border-zinc-200 bg-zinc-900 px-3 py-2 text-[11px] leading-relaxed text-zinc-100 shadow-lg transition-opacity dark:border-zinc-700 dark:bg-zinc-800"
-                    :class="activeTooltip === 'selector' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'"
+                    class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-64 -translate-x-1/2 rounded-lg border border-zinc-200 bg-zinc-900 px-3 py-2 text-[11px] leading-relaxed text-zinc-100 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-800"
                   >
                     Use um seletor como <code class="font-mono text-emerald-300">#precos</code> ou <code class="font-mono text-emerald-300">.changelog</code> para monitorar só um trecho específico e evitar alertas de menus ou rodapés.
                   </div>
@@ -262,17 +253,14 @@ async function handleSubmit() {
                   Webhook URL <span class="font-normal text-zinc-400 dark:text-zinc-500">(opcional)</span>
                 </label>
                 <div class="group relative inline-flex">
-                  <button
-                    type="button"
-                    class="inline-flex h-4 w-4 items-center justify-center rounded-full border border-zinc-300 text-[10px] font-semibold text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-200"
-                    aria-label="O que é Webhook URL?"
-                    @click="toggleTooltip('webhook')"
+                  <span
+                    class="inline-flex h-4 w-4 cursor-help select-none items-center justify-center rounded-full border border-zinc-300 text-[10px] font-semibold text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-200"
+                    aria-hidden="true"
                   >
                     ?
-                  </button>
+                  </span>
                   <div
-                    class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-64 -translate-x-1/2 rounded-lg border border-zinc-200 bg-zinc-900 px-3 py-2 text-[11px] leading-relaxed text-zinc-100 shadow-lg transition-opacity dark:border-zinc-700 dark:bg-zinc-800"
-                    :class="activeTooltip === 'webhook' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'"
+                    class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-64 -translate-x-1/2 rounded-lg border border-zinc-200 bg-zinc-900 px-3 py-2 text-[11px] leading-relaxed text-zinc-100 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-800"
                   >
                     Quando algo mudar na página, o Kestrel envia uma notificação automática via POST JSON para este endereço.
                   </div>
